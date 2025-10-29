@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lottery tools for selecting winners from an Excel participant list with winner tracking."""
+"""Lottery tools for selecting winners from a CSV participant list with winner tracking."""
 
 import pandas as pd
 import random
@@ -9,13 +9,13 @@ from typing import List, Dict, Set
 class LotteryManager:
     """Manages lottery draws with winner tracking to prevent duplicates across prize tiers."""
 
-    def __init__(self, excel_file: str = "participants.xlsx"):
+    def __init__(self, csv_file: str = "participants.csv"):
         """Initialize the lottery manager.
 
         Args:
-            excel_file: Path to the Excel file containing participants
+            csv_file: Path to the CSV file containing participants
         """
-        self.excel_file = excel_file
+        self.csv_file = csv_file
         self.all_winners: Set[int] = set()  # Track all winner IDs across all draws
         self.tier_winners: Dict[str, List[Dict]] = {
             "third": [],   # 6 winners
@@ -25,14 +25,14 @@ class LotteryManager:
         self._df = None
 
     def _load_participants(self) -> pd.DataFrame:
-        """Load participants from Excel file."""
+        """Load participants from CSV file."""
         if self._df is None:
             try:
-                self._df = pd.read_excel(self.excel_file)
+                self._df = pd.read_csv(self.csv_file)
             except FileNotFoundError:
-                raise FileNotFoundError(f"Excel file '{self.excel_file}' not found.")
+                raise FileNotFoundError(f"CSV file '{self.csv_file}' not found.")
             except Exception as e:
-                raise Exception(f"Error reading Excel file: {str(e)}")
+                raise Exception(f"Error reading CSV file: {str(e)}")
         return self._df
 
     def _get_available_participants(self) -> pd.DataFrame:
@@ -197,6 +197,51 @@ class LotteryManager:
             "first": []
         }
         return "✅ Lottery reset! All winners cleared. Ready for new draws."
+
+    def draw_all_prizes(self) -> str:
+        """Draw all prizes at once (third, second, and first) and display complete results.
+
+        This is a convenience method that:
+        1. Draws 6 third prize winners
+        2. Draws 4 second prize winners (excludes third prize winners)
+        3. Draws 2 first prize winners (excludes all previous winners)
+        4. Displays the complete list of all 12 winners
+
+        Returns:
+            Formatted string with all winners organized by prize tier
+        """
+        # Check if we have enough participants
+        total_participants = len(self._load_participants())
+        if total_participants < 12:
+            return f"Error: Not enough participants. Need 12 participants, but only {total_participants} available."
+
+        # Draw third prize (6 winners)
+        third_result = self.draw_third_prize(6)
+        if third_result.startswith("Error"):
+            return third_result
+
+        # Draw second prize (4 winners)
+        second_result = self.draw_second_prize(4)
+        if second_result.startswith("Error"):
+            return second_result
+
+        # Draw first prize (2 winners)
+        first_result = self.draw_first_prize(2)
+        if first_result.startswith("Error"):
+            return first_result
+
+        # Combine all results
+        result = "\n" + "=" * 60 + "\n"
+        result += "🎉 COMPLETE LOTTERY DRAW RESULTS 🎉\n"
+        result += "=" * 60 + "\n"
+        result += third_result + "\n"
+        result += second_result + "\n"
+        result += first_result + "\n"
+        result += "=" * 60 + "\n"
+        result += "✅ ALL 12 WINNERS HAVE BEEN SELECTED!\n"
+        result += "=" * 60 + "\n"
+
+        return result
 
     def get_status(self) -> str:
         """Get current lottery status."""

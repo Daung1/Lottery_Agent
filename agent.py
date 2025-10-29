@@ -14,7 +14,7 @@ def main():
     """Run the lottery agent with interactive conversation."""
 
     # Create lottery manager instance (maintains state across draws)
-    lottery = LotteryManager("participants.xlsx")
+    lottery = LotteryManager("participants.csv")
 
     # Create agent with lottery manager tools
     # Pass the class instance directly - ConnectOnion discovers all methods automatically
@@ -36,6 +36,7 @@ def main():
     print("   • 'Please select 6 participants for third prize'")
     print("   • 'Select 4 different participants for second prize'")
     print("   • 'Select 2 different participants for first prize'")
+    print("   • 'Draw all prizes at once' - Select all 12 winners instantly")
     print("   • 'Show all winners' - Display complete winner list")
     print("   • 'Status' - Check draw progress")
     print("   • 'Reset' - Start over (clear all winners)")
