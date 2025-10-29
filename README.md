@@ -1,11 +1,11 @@
 # 🎲 Lottery Agent
 
-An AI-powered lottery system that randomly selects winners from an Excel participant list while ensuring **no duplicates** across prize tiers.
+An AI-powered lottery system that randomly selects winners from an CSV participant list while ensuring **no duplicates** across prize tiers.
 
 ## 📋 What is This?
 
 This is a lottery drawing system built with ConnectOnion AI framework that helps you:
-- Randomly select winners from an Excel file
+- Randomly select winners from an CSV file
 - Ensure each person can only win **one** prize (no duplicates)
 - Track all winners automatically
 - Display results clearly with winner IDs
@@ -30,9 +30,9 @@ The lottery has **12 total winners** across 3 prize tiers:
 pip install connectonion openpyxl pandas python-dotenv
 ```
 
-### 2. Setup Your Excel File
+### 2. Setup Your CSV File
 
-Create a file named `participants.xlsx` with this format:
+Create a file named `participants.csv` with this format:
 
 | ID | 
 |----|
@@ -145,14 +145,14 @@ Lottery_Agent/
 ├── agent.py                    # Main application
 ├── lottery_tools.py            # Lottery manager class with all logic
 ├── lottery_prompt.md           # AI agent system prompt
-├── participants.xlsx           # Your participant list (Excel file)
+├── participants.csv         # Your participant list (cscv file)
 ├── create_sample_data.py       # Script to create sample data
 └── README.md                  # This file
 ```
 
 ## 🎲 How It Works
 
-1. **Load Participants**: Reads your Excel file with participant IDs
+1. **Load Participants**: Reads your csv file with participant IDs
 2. **Track Winners**: Maintains a set of all winner IDs across all draws
 3. **Filter Available**: Each draw only selects from participants who haven't won yet
 4. **Random Selection**: Uses `pandas.sample()` for fair random selection
@@ -170,7 +170,7 @@ def draw_second_prize(self, num_winners: int = 4):  # Change default here
 def draw_first_prize(self, num_winners: int = 2):   # Change default here
 ```
 
-### Use Different Excel File
+### Use Different CSV File
 
 Option 1 - Rename your file to `participants.xlsx`
 
@@ -179,9 +179,9 @@ Option 2 - Edit `agent.py`:
 lottery = LotteryManager("your_file_name.xlsx")
 ```
 
-### Change Excel Column Names
+### Change CSV Column Names
 
-If your Excel has different column names, edit the formatting sections in `lottery_tools.py` to match your columns.
+If your CSV has different column names, edit the formatting sections in `lottery_tools.py` to match your columns.
 
 
 ## ❓ FAQ
@@ -205,8 +205,8 @@ A: **No!** This is the key feature - once someone wins, they're automatically ex
 
 **Built with:**
 - [ConnectOnion](https://github.com/openonion/connectonion) - AI agent framework
-- pandas - Excel file processing
-- openpyxl - Excel file handling
+- pandas - CSV file processing
+- openpyxl - CSV file handling
 - Python 3.10+
 
 **Key Design:**
